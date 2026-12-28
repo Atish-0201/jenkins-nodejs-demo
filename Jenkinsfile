@@ -1,21 +1,5 @@
-pipeline {
-    agent any
-
-    tools {
-        nodejs 'NodeJS-22'
-    }
-
-    stages {
-
-        stage('Checkout') {
-            steps {
-                checkout scm
-            }
-        }
-
-        stage('Install Dependencies') {
-            steps {
-                sh 'npm install'
+           steps {
+                sh 'node --check app.js'
             }
         }
 
@@ -24,16 +8,15 @@ pipeline {
                 sh 'npm test'
             }
         }
-
     }
 
     post {
         success {
-            echo 'Node.js Pipeline Completed Successfully!'
+            echo 'Build and tests completed successfully!'
         }
 
         failure {
-            echo 'Node.js Pipeline Failed!'
+            echo 'Pipeline failed!'
         }
     }
-}
+
