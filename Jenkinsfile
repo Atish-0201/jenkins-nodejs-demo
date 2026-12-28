@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -6,6 +7,7 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
@@ -20,23 +22,34 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh 'node --check app.js'
+                sh 'npm run build'
             }
         }
 
-        stage('Run Tests') {
+        stage('Test') {
             steps {
                 sh 'npm test'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh '''
+                    mkdir -p /opt/nodejs-app
+                    cp -r dist/* /opt/nodejs-app/
+                    echo "Application deployed successfully!"
+                '''
             }
         }
     }
 
     post {
         success {
-            echo 'Build and tests completed successfully!'
+            echo 'CI/CD Pipeline completed successfully!'
         }
+
         failure {
-            echo 'Pipeline failed!'
+            echo 'CI/CD Pipeline failed!'
         }
     }
 }
