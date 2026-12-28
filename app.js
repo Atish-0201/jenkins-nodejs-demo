@@ -1,10 +1,11 @@
-function welcome() {
-    return "Hello from Node.js Jenkins Pipeline!";
-}
+const http = require('http');
 
-console.log(welcome());
+const server = http.createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/html' });
 
-module.exports = welcome;
-// Testing GitHub webhook
-// Testing GitHub webhook
-// Second webhook test
+    res.end('<h1>Hello from Node.js1!</h1><p>Deployed using Jenkins CI/CD.</p>');
+});
+
+server.listen(3000, '0.0.0.0', () => {
+    console.log('Server running on port 3000');
+});
