@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -33,12 +32,12 @@ pipeline {
         }
 
         stage('Deploy') {
-            steps {
-                sh '''
-                    mkdir -p /opt/nodejs-app
-                    cp -r dist/* /opt/nodejs-app/
-                    echo "Application deployed successfully!"
-                '''
+           steps {
+              sh '''
+                  docker compose -p nodejs-demo up -d --build
+
+                  echo "Docker deployment completed successfully!"
+                 '''
             }
         }
     }
@@ -53,4 +52,3 @@ pipeline {
         }
     }
 }
-
