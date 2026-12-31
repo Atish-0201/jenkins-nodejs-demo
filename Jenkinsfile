@@ -32,12 +32,15 @@ pipeline {
         }
 
         stage('Deploy') {
-           steps {
-              sh '''
-                  docker compose -p nodejs-demo up -d --build
+            when {
+                branch 'main'
+            }
+            steps {
+                sh '''
+                    docker compose -p nodejs-demo up -d --build
 
-                  echo "Docker deployment completed successfully!"
-                 '''
+                    echo "Docker deployment completed successfully!"
+                '''
             }
         }
     }
