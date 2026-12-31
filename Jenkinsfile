@@ -1,3 +1,4 @@
+// CI/CD pipeline - automatic build, test and deployment
 pipeline {
     agent any
 
